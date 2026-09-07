@@ -8,6 +8,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,9 +31,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,12 +44,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -72,6 +79,10 @@ import home.lernestop.signal.ui.model.VideoCard
 import home.lernestop.signal.ui.theme.SignalTheme
 
 const val TAG_HOME_SCREEN = "HomeScreen"
+
+val signalGradient = Brush.linearGradient(
+    colors = listOf(Color(0xFF00A3FF), Color(0xFF8F00FF))
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -171,16 +182,24 @@ fun HomeScreenContent(
             }
 
             if (uiState.selectionMode) {
-                FloatingActionButton(
-                    onClick = {onEvent(HomeUiEvents.OnDelete) },
-                    containerColor = MaterialTheme.colorScheme.primary,
+                Box(
                     modifier = Modifier
                         .padding(dimensionResource(R.dimen.medium_padding))
                         .align(Alignment.BottomEnd)
+                        .size(56.dp)
+                        .graphicsLayer(
+                            shape = FloatingActionButtonDefaults.shape,
+                            clip = true,
+                            shadowElevation = 6f
+                        )
+                        .background(signalGradient)
+                        .clickable { onEvent(HomeUiEvents.OnDelete) },
+                    contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_delete),
-                        contentDescription = stringResource(R.string.delete_button)
+                        contentDescription = stringResource(R.string.delete_button),
+                        tint = Color.White
                     )
                 }
             }
@@ -216,9 +235,13 @@ fun NormalModeTopAppBar(onAdd: () -> Unit) {
             Text(
                 text = stringResource(R.string.signals_found),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.primary
             )
         },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         actions = {
             IconButton(onClick = onAdd) {
                 Icon(
@@ -254,18 +277,31 @@ fun SelectionModeTopAppBar(
                 TriStateCheckbox(
                     state = triState,
                     onClick = onCheckedChange,
+                    colors = CheckboxDefaults.colors(
+                        checkedColor = MaterialTheme.colorScheme.primary,
+                        checkmarkColor = Color.Black
+                    )
                 )
 
                 Text(
-                    pluralStringResource(
+                    text = pluralStringResource(
                         R.plurals.selected_amount,
                         selectedAmount,
-                        selectedAmount))
+                        selectedAmount),
+                    modifier = Modifier.padding(start = 8.dp)
+                )
             }
         },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            actionIconContentColor = MaterialTheme.colorScheme.primary
+        ),
         actions = {
             TextButton(onClick = onCancel) {
-                Text(stringResource(R.string.cancel))
+                Text(
+                    text = stringResource(R.string.cancel),
+                    color = MaterialTheme.colorScheme.primary
+                )
             }
         }
     )
@@ -278,10 +314,13 @@ fun CardItem(
     modifier: Modifier = Modifier) {
 
     Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         border = if (isSelected == true) {
             BorderStroke(
                 width = dimensionResource(R.dimen.card_border),
-                color = MaterialTheme.colorScheme.primary)
+                brush = signalGradient)
         } else null,
         modifier = modifier) {
 
@@ -332,7 +371,7 @@ fun DescriptionView(
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                fontWeight = FontWeight.SemiBold
+                fontWeight = FontWeight.SemiBold,
             )
 
             Text(
@@ -353,16 +392,23 @@ fun DescriptionView(
                     ))
         }
 
-        FloatingActionButton(
-            onClick = { goToVideo(context, videoCard.id) },
+        Box(
             modifier = Modifier
                 .size(24.dp)
                 .align(Alignment.CenterEnd)
+                .graphicsLayer(
+                    shape = FloatingActionButtonDefaults.shape,
+                    clip = true
+                )
+                .background(signalGradient)
+                .clickable { goToVideo(context, videoCard.id) },
+            contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_video_search),
                 contentDescription = stringResource(R.string.go_to_video_icon),
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(16.dp),
+                tint = Color.White
             )
         }
     }
@@ -397,7 +443,7 @@ fun StatisticsRow(
 
         Icon(
             painter = painterResource(R.drawable.ic_like),
-            contentDescription = stringResource(R.string.like_icon)
+            contentDescription = stringResource(R.string.like_icon),
         )
         Text(
             text = likes,
@@ -455,7 +501,12 @@ fun ContentRequestLinkDialog(
     onAccept: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card( modifier = modifier) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -558,8 +609,13 @@ fun BodyRequestLinkDialog(
 
 @Composable
 fun ContentLoadingDialog() {
-    Card {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
         CircularProgressIndicator(
+            color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(dimensionResource(R.dimen.large_padding))
         )
     }
@@ -595,7 +651,12 @@ fun ContentDialogErrorMessage(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier) {
 
-    Card (modifier = modifier){
+    Card (
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer
+        )
+    ){
         Column(
             verticalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
@@ -612,15 +673,18 @@ fun ContentDialogErrorMessage(
                     is NetErrors.Quota -> stringResource(R.string.message_error_quota, error.nextReset)
                     NetErrors.None -> ""
                 }
-                TextDialogError(message)
+                TextDialogError(message, color = MaterialTheme.colorScheme.onErrorContainer)
             }
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = onDismiss, modifier = Modifier.padding(12.dp)) {
-                    Text(text = stringResource(R.string.dismiss))
+                TextButton(onClick = onDismiss, modifier = Modifier.padding(dimensionResource(R.dimen.tiny_padding))) {
+                    Text(
+                        text = stringResource(R.string.dismiss),
+                        color = MaterialTheme.colorScheme.onErrorContainer
+                    )
                 }
             }
         }
@@ -628,9 +692,10 @@ fun ContentDialogErrorMessage(
 }
 
 @Composable
-fun TextDialogError(message: String) {
+fun TextDialogError(message: String, color: Color = Color.White) {
     Text(
         text = message,
+        color = color,
         modifier = Modifier.padding(dimensionResource(R.dimen.small_padding))
     )
 }

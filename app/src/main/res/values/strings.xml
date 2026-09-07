@@ -1,7 +1,7 @@
 <resources>
 <!--    Others-->
     <string name="app_name" translatable="false">Signal</string>
-    <string name="signals_found">Find the signal for</string>
+    <string name="signals_found">FIND THE SIGNAL FOR</string>
     <string name="signature">Shared by Signal</string>
 
 <!--    Labels-->

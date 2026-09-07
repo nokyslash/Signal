@@ -2,7 +2,7 @@
 <resources>
 <!--    Others-->
     <string name="app_name" translatable="false">Signal</string>
-    <string name="signals_found">Encontrar señal de</string>
+    <string name="signals_found">ENCONTRAR LA SEÑAL DE</string>
     <string name="signature">Compartido por Signal</string>
 
 <!--    Labels-->

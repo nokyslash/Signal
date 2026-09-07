@@ -119,6 +119,7 @@ fun TopBarSignal(
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.headlineSmall,
                         textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
