@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import home.lernestop.signal.R
 import home.lernestop.signal.ui.theme.SignalTheme
 import home.lernestop.signal.core.extension.showToast
+import home.lernestop.signal.ui.theme.signalGradient
 
 const val TAG_SIGNAL_SCREEN = "SignalScreen"
 
@@ -117,9 +118,10 @@ fun TopBarSignal(
                         text = title,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            brush = signalGradient
+                        ),
                         textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

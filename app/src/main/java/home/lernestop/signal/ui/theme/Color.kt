@@ -1,4 +1,5 @@
 package home.lernestop.signal.ui.theme
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 // Signal Custom Palette
@@ -9,6 +10,10 @@ val signalBackground = Color(0xFF20242C)
 val signalSurface = Color(0xFF0E1014)
 val signalOnSurface = Color(0xFFFFFFFF)
 val signalOnBackground = Color(0xFFF0F0F0)
+
+val signalGradient = Brush.linearGradient(
+    colors = listOf(signalPrimary, signalSecondary)
+)
 
 // Light Palette
 val primaryLight = Color(0xFF36618E)

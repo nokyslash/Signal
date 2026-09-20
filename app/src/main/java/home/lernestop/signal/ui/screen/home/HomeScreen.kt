@@ -51,7 +51,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -77,12 +76,9 @@ import home.lernestop.signal.R
 import home.lernestop.signal.core.extension.showToast
 import home.lernestop.signal.ui.model.VideoCard
 import home.lernestop.signal.ui.theme.SignalTheme
+import home.lernestop.signal.ui.theme.signalGradient
 
 const val TAG_HOME_SCREEN = "HomeScreen"
-
-val signalGradient = Brush.linearGradient(
-    colors = listOf(Color(0xFF00A3FF), Color(0xFF8F00FF))
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -236,7 +232,10 @@ fun NormalModeTopAppBar(onAdd: () -> Unit) {
                 text = stringResource(R.string.signals_found),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge.copy(
+                    brush = signalGradient
+                )
             )
         },
         colors = TopAppBarDefaults.topAppBarColors(
