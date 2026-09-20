@@ -25,6 +25,7 @@
     <string name="message_error_no_video">The requested video could not be found</string>
     <string name="message_error_no_comment">The video was found; however, it contained no comments</string>
     <string name="message_error_quota">The service has reached its daily usage limit. Please come back after %s.</string>
+    <string name="message_error_timeout">The request took too long. Please try again later.</string>
     <string name="message_error_signal_could_not_be_generated">The video and its comments were found, but the Signal could not be generated. Please contact the developer.</string>
 
 
@@ -39,7 +40,8 @@
     <string name="share_button">Share Button</string>
     <string name="go_to_video_icon">Go to video icon</string>
 
-<!--    Plurals-->
+
+    <!--    Plurals-->
     <plurals name="selected_amount">
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>

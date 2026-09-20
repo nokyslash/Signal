@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.Json
 import okio.IOException
 import retrofit2.HttpException
+import java.net.SocketTimeoutException
 import java.util.Locale
 import javax.inject.Inject
 
@@ -223,7 +224,11 @@ class SignalRepositoryImp @Inject constructor(
                 }
                 else -> throw SignalException.GenerateInteractionException(e.message.orEmpty())
             }
-        } catch (e: IOException) {
+        }
+        catch (e: SocketTimeoutException) {
+            throw SignalException.SignalTimeoutException(e.message.orEmpty())
+        }
+        catch (e: IOException) {
             throw SignalException.GenerateInteractionException(e.message.orEmpty())
         }
     }

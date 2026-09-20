@@ -467,6 +467,7 @@ fun StatisticsRow(
                 .padding(
                     start = dimensionResource(R.dimen.tiny_padding),
                     top = dimensionResource(R.dimen.tiny_padding)),
+            overflow = TextOverflow.Ellipsis,
             style = MaterialTheme.typography.labelSmall)
     }
 }
@@ -670,6 +671,7 @@ fun ContentDialogErrorMessage(
                     NetErrors.Video -> stringResource(R.string.message_error_no_video)
                     NetErrors.Comment -> stringResource(R.string.message_error_no_comment)
                     NetErrors.Interaction -> stringResource(R.string.message_error_signal_could_not_be_generated)
+                    NetErrors.Timeout -> stringResource(R.string.message_error_timeout)
                     is NetErrors.Quota -> stringResource(R.string.message_error_quota, error.nextReset)
                     NetErrors.None -> ""
                 }

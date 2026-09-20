@@ -31,4 +31,8 @@ sealed class SignalException(message: String): Exception(message) {
     data class QuotaExceededException(
         val errorMessage: String = "The request cannot be completed because the quota has been exceeded.",
     ): SignalException(errorMessage)
+
+    data class SignalTimeoutException(
+        val errorMessage: String = "The request took too long."
+    ): SignalException(errorMessage)
 }

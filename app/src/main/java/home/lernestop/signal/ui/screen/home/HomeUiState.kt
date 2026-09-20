@@ -16,6 +16,7 @@ sealed class NetErrors {
     data object Video: NetErrors()
     data object Comment: NetErrors()
     data object Interaction: NetErrors()
+    data object Timeout: NetErrors()
     data class Quota(val nextReset: String): NetErrors()
 }
 
